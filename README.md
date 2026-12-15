@@ -1,6 +1,15 @@
 # 제초 5급 연습시험
 
-[연습시험 열기](https://ppadaovo.github.io/weeding-exam/)
+[연습시험 열기](https://ppadaovo.github.io/weeding-exam/) · [수정할 소스](docs/) · [AI 모델과 개발자를 위한 작업 안내](AGENTS.md)
+
+이 저장소의 `docs/`에 실제 배포되는 HTML, CSS, JavaScript와 학습 자료가 모두 있습니다. `main` 브랜치의 `docs/` 변경 사항은 GitHub Pages에 자동으로 배포됩니다.
+
+다른 모델에 수정을 맡길 때는 다음 문장에서 마지막 줄만 바꿔 전달하세요.
+
+> https://github.com/PPADAovo/weeding-exam 저장소의 AGENTS.md를 먼저 읽어 주세요.
+> docs/에서 해당 기능을 수정하고 node --test와 브라우저로 검증해 주세요. 수정한 파일과 검증 결과를 알려 주세요. 직접 반영할 권한이 없으면 적용 가능한 패치나 PR을 주세요.
+>
+> 요청 사항을 여기에 적어 주세요.
 
 12장, 45개 단원, 113개 개념을 읽고 연습 문제를 풀어 보는 팬메이드 학습 사이트입니다. 공식 작품 및 국가자격시험과 관련이 없습니다.
 
