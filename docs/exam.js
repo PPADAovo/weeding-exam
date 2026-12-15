@@ -1,5 +1,5 @@
-import {chapters} from './data.js';
-import {grade, questions, TOTAL, PASS, isFilled} from './model.js';
+import {chapters} from './data.js?v=2';
+import {grade, questions, TOTAL, PASS, isFilled} from './model.js?v=2';
 import {btn, esc, icon, num} from './ui.js';
 
 export function visibleNumbers(a, view) {
@@ -88,7 +88,7 @@ export function numberPanel(a,view) {
 }
 export function progress(a,status) {
   const {filled}=grade(a);
-  return `<div class="progress-label"><strong>${filled} / ${TOTAL}문항 작성</strong><span role="status">${status==='ok'?'자동 저장됨':'저장 확인 필요'}</span></div>
+  return `<div class="progress-label"><strong>${filled} / ${TOTAL}문항 작성</strong><span role="status">${status==='ok'?'계정에 저장됨':status==='saving'?'저장 중…':'저장 확인 필요'}</span></div>
     <progress max="${TOTAL}" value="${filled}" aria-label="답안 작성률"></progress>`;
 }
 export function exam(a,view,status) {

@@ -1,0 +1,21 @@
+#menu a:nth-child(4){font-size:1rem}
+#menu .account-toggle{color:#2d593c;border-radius:12px;background:#ecf5df;border:1.5px solid #506c42;min-height:42px;height:auto;font-size:1rem;font-weight:700;padding:7px 16px}
+#menu .account-toggle:hover{background:#deefcd}
+#menu .account-toggle:after{display:none}
+#menu button.account-toggle{display:inline-flex;align-items:center}
+@media(max-width:700px) {
+  #menu{gap:14px}
+  #menu a,#menu a:nth-child(4),#menu .account-toggle{font-size:.925rem}
+  #menu a:nth-child(4) .icon{display:none}
+  #menu .account-toggle{padding:6px 9px;min-height:38px}
+}
+@media(max-width:510px){
+  .top .wrap{height:auto;flex-wrap:wrap;padding:12px 0 0;position:relative}
+  #menu{width:100%;justify-content:space-between;list-style:none;gap:4px;height:44px;margin-top:4px}
+  #menu a:first-child{display:flex}
+  #menu a:not(.account-toggle){font-size:.975rem;min-height:44px;padding-inline:6px}
+  #menu .account-toggle{position:absolute;top:10px;right:0;min-height:36px;font-size:.92rem;padding:6px 14px}
+}
+#warning:not(:empty){position:sticky;top:0;z-index:10}
+#warning:empty{display:none}
+body:has(main[inert]) .test-page{opacity:.7}

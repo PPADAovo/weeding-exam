@@ -1,57 +1,96 @@
-import {createStore} from './storage.js';
-import {newAttempt, setAnswer, submit, grade, isFilled, TOTAL, PASS} from './model.js';
-import {btn, icon} from './ui.js';
-import {home, study} from './study.js';
-import {exam, numberPanel, visibleNumbers, progress} from './exam.js';
-import {records, certificate} from './records.js';
+import {setAnswer, grade, isFilled, TOTAL, PASS} from './model.js?v=2';
+import {btn, icon, esc} from './ui.js';
+import {home, study} from './study.js?v=2';
+import {exam, numberPanel, visibleNumbers, progress} from './exam.js?v=2';
+import {records, certificate} from './records.js?v=2';
+import {createRoomClient} from './room-client.js';
+import {roomLink, isPrivateRoute, isRoom, homeUrl} from './routes.js';
 
 const $ = sel => document.querySelector(sel);
-const store = createStore();
 const main = $('#main'), dialog = $('#dialog');
-let state = store.read();
-let route = '', view;
+const inRoom = isRoom(location);
+let state = {current:null,index:0,records:[],status:'ok'};
+let route = '', view, busy=false;
 const views = new Map();
 const freshView = (index=0) => ({index, chapter:0, only:false});
 const sheet = () => route.startsWith('review-') ? state.records.find(a=>a.number===Number(route.slice(7))) : state.current;
+const client = inRoom ? createRoomClient({onStatus:status=>{
+  if(!state.user) return;
+  state.status=status;
+  warning();
+  const bar=$('.live-progress');
+  if(bar && state.current) bar.innerHTML=progress(state.current,status);
+}}) : null;
 
 function warning() {
-  const messages = {
-    unavailable:'브라우저에 저장할 수 없어 이 탭에서만 답안이 유지됩니다. 새로고침하면 답안이 사라질 수 있어요.',
-    damaged:'저장된 일부 기록을 복구할 수 없어 읽을 수 있는 기록만 표시합니다.',
-    conflict:'다른 탭에서 답안이 바뀌었습니다. 최신 기록을 불러온 후 진행해 주세요.'
+  const box=$('#warning');
+  const messages={
+    conflict:'다른 창에서 시험이 바뀌었습니다. 최신 답안을 다시 불러와 주세요.',
+    error:'답안을 저장하지 못했습니다. 연결을 확인하고 다시 시도하세요.'
   };
-  $('#warning').innerHTML = messages[state.status] ? `<p>${messages[state.status]} ${state.status==='conflict'?btn('sync','최신 기록 불러오기','text-link'):''}</p>`:'';
-  if(state.status==='conflict'){
-    main.inert=true;
-    $('#warning').scrollIntoView({block:'start'});
-    $('#warning button').focus({preventScroll:true});
-  } else main.inert=false;
-}
-function save() {
-  state.status=store.write(state);
-  warning();
-  return state.status!=='conflict';
-}
-function sync() {
-  if(dialog.open) dialog.close();
-  state = store.read();
-  views.clear();
-  render();
-}
-window.addEventListener('storage',e=>{
-  if((e.key===store.key||e.key===null)&&store.changed()) {
+  if(state.status==='expired'){ expire();return; }
+  const conflict=state.status==='conflict';
+  box.innerHTML=messages[state.status]?`<p>${messages[state.status]} ${btn(conflict?'sync':'retry',conflict?'최신 답안 불러오기':'저장 다시 시도','text-link')}</p>`:'';
+  main.inert=busy||conflict;
+  if(conflict||state.status==='error'){
     if(dialog.open) dialog.close();
-    if(route==='exam' && state.current?.submittedAt===null) {
-      state.status='conflict';
-      warning();
-    } else {
-      state=store.read();
-      views.clear();
-      if(!route.startsWith('study-')) render();
-    }
+    box.scrollIntoView({block:'start'});
   }
+}
+function expire(){
+  if(dialog.open) dialog.close();
+  main.replaceChildren();
+  $('#menu').replaceChildren();
+  location.reload();
+}
+async function run(action) {
+  if(!client||busy)return;
+  busy=true;main.inert=true;$('#menu').inert=true;
+  if(dialog.open) dialog.close();
+  let success=false;
+  try{
+    if(action==='logout'){
+      await client.logout();
+      main.replaceChildren();
+      $('#menu').replaceChildren();
+      location.replace(homeUrl);
+      return;
+    }
+    if(action==='retry') {await client.flush();return}
+    state=action==='sync'?await client.load():await client.finish(action,state);
+    views.clear();
+    success=true;
+  }catch(err){
+    if(err.status===401){expire();return;}
+    if(!state.user){
+      main.innerHTML=`<section class="sheet"><h1>시험을 불러오지 못했어요.</h1>
+        <p class="modal-text">인터넷 연결을 확인한 후 다시 시도해 주세요.</p>
+        <div class="actions">${btn('sync','다시 시도','btn primary')}<a class="btn" href="${homeUrl}">홈으로</a>${btn('logout','로그아웃','text-link')}</div>
+      </section>`;
+    }else if(err.status===409||!client.dirty()){
+      state.status='conflict';
+    }else state.status='error';
+  }finally{
+    busy=false;$('#menu').inert=false;
+    warning();
+  }
+  if(success) {
+    if(action==='reset')go('exam');
+    else render();
+  }
+}
+function save(){if(client && state.current?.submittedAt===null)client.change(state)}
+window.addEventListener('pagehide',()=>{
+  if(!client)return;
+  if(client.dirty())client.flush().catch(()=>{});
+  main.replaceChildren();
+  dialog.replaceChildren();
+  $('#menu').replaceChildren();
 });
-window.addEventListener('pageshow',e=>{if(e.persisted&&store.changed()) sync()});
+window.addEventListener('pageshow',e=>{if(client&&e.persisted)location.reload()});
+document.addEventListener('visibilitychange',()=>{
+  if(client && document.hidden && client.dirty())client.flush().catch(()=>{});
+});
 function go(to) {
   if(location.hash==='#'+to) render();
   else location.hash=to;
@@ -67,12 +106,16 @@ function scroll(target) {
 }
 function header(current) {
   $('#menu').innerHTML = [['home','홈'],['chapters','개념 정리'],['exam','연습시험'],['records',icon('records')+'내 기록']]
-    .map(([key,label])=>`<a href="#${key}" ${current===key?'aria-current="page"':''}>${label}</a>`).join('');
+    .map(([key,label])=>`<a href="${!inRoom&&isPrivateRoute(key)?roomLink(key):'#'+key}" ${current===key?'aria-current="page"':''}>${label}</a>`).join('') + (state.user?
+      btn('logout','로그아웃','account-toggle',`title="${esc(state.user.name)} 님"`):
+      `<a class="account-toggle" href="${roomLink('exam')}">로그인</a>`);
 }
 function render() {
   if(dialog.open) dialog.close();
   const fromStudy=route.startsWith('study-');
-  route=location.hash.slice(1)||'home';
+  route=location.hash.slice(1)||(inRoom?'exam':'home');
+  if(!inRoom && isPrivateRoute(route)){location.replace(roomLink(route));return}
+  if(inRoom && (!state.user||busy))return;
   const match=route.match(/^study-(all|[1-9]|1[012])(?:-unit-(\d+)-(\d+))?$/);
   let target, section, title;
   if(match) {
@@ -85,11 +128,6 @@ function render() {
     section='records';title='내 기록';
     main.innerHTML=records(state);
   } else if(route==='exam'||/^review-\d+$/.test(route)) {
-    if(!state.current && route==='exam') {
-      state.current=newAttempt(state.records[0]);
-      state.index=0;
-      save();
-    }
     section=route==='exam'?'exam':'records';
     title=sheet().submittedAt===null?'연습시험':'채점 결과';
     const key=sheet().number+'-'+sheet().submittedAt;
@@ -100,6 +138,12 @@ function render() {
     section=route==='chapters'?'chapters':'home';title=section==='home'?'연습시험':'개념 정리';
     main.innerHTML=home(state);
     if(section==='chapters') target=$('#chapters');
+  }
+  if(!inRoom){
+    for (const anchor of main.querySelectorAll('a[href^="#"]')){
+      const dest=anchor.hash.slice(1);
+      if(isPrivateRoute(dest))anchor.href=roomLink(dest);
+    }
   }
   header(section);
   document.title='제초 5급 · '+title;
@@ -116,11 +160,11 @@ function modal(title, html, more='', style='') {
 function guide() {
   modal('응시 안내', `<ul class="guide">
     <li>객관식 120문항 중 무작위로 뽑은 20문항과 주관식 6문항을 풀어요. 시간 제한은 없어요.</li>
-    <li>로그인 없이 이 브라우저에만 답안과 최근 30회 기록이 저장돼요. 사이트 데이터를 지우면 기록도 사라져요.</li>
+    <li>응시와 내 기록 조회에는 Google 로그인이 필요해요. 로그인한 계정으로 답안과 시험 결과를 이어서 볼 수 있어요.</li>
     <li>문항표에서 번호를 눌러 이동하세요. 미응답은 오답으로 채점해요.</li>
     <li>${TOTAL}문항 중 ${PASS}개 이상 맞히면 기념 자격증을 받을 수 있어요.</li>
     <li>제출 후 정답과 해설을 확인하고 새 시험에 다시 도전할 수 있어요.</li>
-  </ul>`, '<a class="btn primary wide" href="#exam">시험 시작하기</a>');
+  </ul>`, `<a class="btn primary wide" href="${roomLink('exam')}">로그인하고 시험 시작</a>`);
 }
 function confirm(action) {
   const submitting=action==='submit', a=state.current;
@@ -202,30 +246,15 @@ document.addEventListener('click',e=>{
   if(!button||button.disabled) return;
   const action=button.dataset.action;
   if(action==='close') {dialog.close();return}
-  if(action==='sync') {sync();return}
+  if(['sync','logout','retry'].includes(action)) {run(action);return}
+  if(busy)return;
   if(state.status==='conflict') {scroll($('#warning'));return}
   const a=sheet();
   switch(action) {
     case 'guide': guide();break;
     case 'reset': case 'submit': confirm(action);break;
-    case 'do-reset': {
-      const old = state.current || state.records[0];
-      const next = newAttempt(old);
-      next.number=Math.max(0,...state.records.map(r=>r.number),old?.number||0)+1;
-      state.current=next;state.index=0;
-      dialog.close();
-      if(save()) go('exam');
-      break;
-    }
-    case 'do-submit':{
-      if(!a||a!==state.current||a.submittedAt!==null) break;
-      state.current=submit(a);
-      state.records=[state.current,...state.records].slice(0,30);
-      state.index=0;
-      dialog.close();
-      if(save()) render();
-      break;
-    }
+    case 'do-reset': run('reset');break;
+    case 'do-submit': if(a===state.current && a?.submittedAt===null) run('submit');break;
     case 'map':modal('문항표',numberPanel(a,view));break;
     case 'move':move(Number(button.dataset.index));break;
     case 'next':case 'prev':{
@@ -267,4 +296,5 @@ dialog.addEventListener('click',e=>{
 });
 window.addEventListener('hashchange',render);
 if('scrollRestoration' in history) history.scrollRestoration='manual';
-render();
+if(client) run('sync');
+else render();

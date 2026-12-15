@@ -1,4 +1,4 @@
-import {grade, TOTAL, PASS} from './model.js';
+import {grade, TOTAL, PASS} from './model.js?v=2';
 import {icon, btn, esc, num, date} from './ui.js';
 
 function draftRow(attempt) {
@@ -42,12 +42,12 @@ export function records({current, records: history}) {
     ${history.length ? `<ol class="record-list" aria-label="채점 기록, 최신순">
       ${history.map(resultRow).join('')}
     </ol>` : `<div class="record-empty">
-      <img src="./grass.svg" alt="" width="60" height="54">
+      <img src="${new URL('./grass.svg',import.meta.url).href}" alt="" width="60" height="54">
       <h2>아직 채점한 시험이 없어요</h2>
       <p>시험을 제출하면 점수와 해설을 여기에서 다시 볼 수 있어요.</p>
       ${current ? '' : start}
     </div>`}
-    <p class="record-note">${icon('info')}<span>채점 기록은 이 브라우저에만 최근 30회까지 저장돼요.
+    <p class="record-note">${icon('info')}<span>로그인한 계정의 최근 채점 기록을 최대 30회까지 확인할 수 있어요.
       ${TOTAL}문항 중 ${PASS}문항 이상 맞히면 기념 자격증을 받을 수 있어요.</span></p>
   </section>`;
 }
@@ -64,10 +64,10 @@ export function certificate(attempt) {
   return `<article class="award">
     <h2 id="modal-title">기념 자격증</h2>
     <div class="award-card">
-      <img class="award-crest" src="./grass.svg" alt="" width="48" height="42">
+      <img class="award-crest" src="${new URL('./grass.svg',import.meta.url).href}" alt="" width="48" height="42">
       <div class="award-title"><strong>제초</strong>5급</div>
       <div class="award-photo">
-        <img src="./grass.svg" alt="" width="84" height="74">
+        <img src="${new URL('./grass.svg',import.meta.url).href}" alt="" width="84" height="74">
         <span>응시번호</span><strong>${num(esc(attempt.number))}</strong>
       </div>
     </div>

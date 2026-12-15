@@ -1,4 +1,4 @@
-import {studyChapters as chapters} from './data.js';
+import {studyChapters as chapters} from './data.js?v=2';
 import {references} from './references.js';
 import {chapterArt} from './chapter-art.js';
 import {icon, btn, esc, num, refs} from './ui.js';
@@ -19,9 +19,10 @@ export function home(state) {
         <a class="btn primary" href="#exam">${icon(draft?'edit':attempt?'clip':'edit')}${examLabel(attempt)}</a>
         ${attempt ? btn('reset','새 시험 시작') : btn('guide',icon('info')+'응시 안내')}
       </div>
+      ${!attempt?'<p class="resume">시험과 내 기록은 Google 로그인 후 이용할 수 있어요.</p>':''}
       ${draft?`<p class="resume">${attempt.answers.filter(v=>v!==null).length} / 26문항 작성 · ${state.index+1}번부터 이어서 풀 수 있어요.</p>`:''}
     </div>
-    <img class="cover" width="460" height="300" src="./book.svg" alt="제초 검정 5급 교재와 연필">
+    <img class="cover" width="460" height="300" src="${new URL('./book.svg', import.meta.url).href}" alt="제초 검정 5급 교재와 연필">
   </section>
   <section id="chapters" tabindex="-1">
     <div class="section-head">
