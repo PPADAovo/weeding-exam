@@ -14,7 +14,10 @@
   #menu{width:100%;justify-content:space-between;list-style:none;gap:4px;height:44px;margin-top:4px}
   #menu a:first-child{display:flex}
   #menu a:not(.account-toggle){font-size:.975rem;min-height:44px;padding-inline:6px}
-  #menu .account-toggle{position:absolute;top:10px;right:0;min-height:36px;font-size:.92rem;padding:6px 14px}
+  #menu .account-toggle:last-child{position:absolute;top:10px;right:0;height:38px;min-height:38px;
+    font-size:.92rem;padding:6px 14px;border:1.5px solid #506c42;border-radius:12px;white-space:nowrap}
+  #menu .account-toggle:last-child:after{display:none}
+  .hero .resume{max-width:100%;text-wrap:balance}
 }
 #warning:not(:empty){position:sticky;top:0;z-index:10}
 #warning:empty{display:none}
