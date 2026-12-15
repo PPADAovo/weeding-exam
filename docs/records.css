@@ -1,0 +1,92 @@
+.record-sheet, .award { word-break:keep-all; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.record-heading, .record-draft {
+  display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap;
+}
+.record-heading h1, .record-empty h2, .record-draft h2, .award h2 {
+  font:400 1.5rem/1.25 var(--display); margin:0;
+}
+.record-heading h1 { font-size:2rem }
+.record-empty { text-align:center; padding:clamp(2rem,7vw,5.5rem) 0 }
+.record-empty h2 { margin-top:1rem }
+.record-empty p { color:var(--muted); margin:.6rem 0 0; line-height:1.65 }
+.record-empty .btn { margin-top:1.5rem }
+.record-draft { padding:1.3rem; background:#eef5e5; border-radius:14px; margin:1.5rem 0 }
+.record-draft div { flex:1 1 14rem }
+.record-draft h2 { margin-bottom:.5rem; font-size:1.3rem }
+.record-draft progress { width:min(11rem, 100%); height:.75rem; accent-color:var(--green); margin-right:.65rem }
+.record-draft span { white-space:nowrap; color:var(--green); font-size:.925rem; font-weight:600 }
+.record-list { list-style:none; padding:0; margin:1.25rem 0 0 }
+.record-row, .record-review { display:grid; align-items:center; gap:1rem }
+.record-row {
+  grid-template-columns:minmax(0,1fr) 9rem; padding:1rem 0; border-top:1px solid var(--line);
+}
+.record-review {
+  grid-template-columns:1fr 1.25fr .8fr 6rem; color:var(--ink); text-decoration:none; border-radius:5px;
+}
+.record-review strong { display:block; font-size:1.15rem }
+.record-review time, .record-review small {
+  display:block; margin-top:.25rem; font-size:.9rem; color:var(--muted);
+}
+.record-mark {
+  justify-self:start; display:inline-block; padding:.25rem .7rem; font-size:.9rem;
+  border-radius:99px; font-weight:700; color:#8d4834; background:#fbe9df;
+}
+.record-mark.passed { color:#305e3f; background:#e3f1db }
+.record-link { color:var(--green); font-weight:700; text-underline-offset:.2em }
+.record-review:is(:hover,:focus-visible) .record-link { text-decoration:underline }
+.record-review:is(:hover,:focus-visible) strong { color:var(--green) }
+.record-note {
+  display:flex; align-items:flex-start; gap:.5rem; border-top:1px dashed var(--line);
+  margin:0; padding-top:1.1rem; line-height:1.6; font-size:.9rem; color:var(--muted);
+}
+.record-note .icon { flex:none; margin-top:.1rem }
+@media (max-width:800px) {
+  .record-row { grid-template-columns:minmax(0,1fr) }
+  .record-row .btn { justify-self:end }
+  .record-review { grid-template-columns:1fr 1.3fr auto auto; gap:.9rem }
+}
+@media (max-width:560px) {
+  .record-review { grid-template-columns:1fr 1.15fr }
+  .record-review > span:nth-child(even) { text-align:right }
+  .record-row .btn, .record-draft .btn { width:100% }
+}
+
+dialog.certificate-dialog { width:min(34rem,94vw); padding:clamp(1rem,4vw,2rem) }
+.award { text-align:center; color:var(--ink); container-type:inline-size }
+.award h2 { font-size:1.8rem }
+.award-card {
+  display:grid; position:relative; grid-template-columns:minmax(0,1fr) 36%; align-items:center;
+  gap:5%; background:#faf4de; margin:2rem .15rem 1.5rem; padding:8% 7% 6%;
+  border:6px solid var(--ink); border-radius:12% 10% 11% 9% / 20% 17% 19% 16%;
+  box-shadow:inset 0 0 0 6px #faf4de, inset 0 0 0 9px var(--ink);
+  transform:rotate(-1.5deg);
+}
+.award-crest { position:absolute; width:13%; height:auto; left:43%; top:0; transform:translateY(-42%); background:#faf4de; border-radius:50% }
+.award-title { font:400 clamp(2rem,13cqi,4rem)/1.25 var(--display); letter-spacing:.23em; padding-left:.23em }
+.award-title strong { display:block; font-weight:400; padding-bottom:.1em; margin-bottom:.2em; border-bottom:4px solid var(--ink) }
+.award-photo {
+  border-radius:9px 6px 10px 7px; border:4px solid var(--ink); background:#bce0ed;
+  padding:10% 4% 6%; font-size:clamp(.8rem,3.5cqi,1rem); line-height:1.35;
+}
+.award-photo img { display:block; width:69%; height:auto; margin:3% auto 12% }
+.award-photo strong { display:block; font:400 1.55em/1.2 var(--display); margin-top:.15em }
+.award p { margin:.4rem 0 0; line-height:1.6 }
+.award .award-score { color:var(--green); font:400 1.6rem/1.3 var(--display) }
+.award .award-note { margin:1rem auto 0; color:var(--muted); font-size:.9rem; max-width:22rem }
+.award-actions { margin-top:1.6rem; justify-content:center; flex-wrap:wrap }
+@media (max-width:380px) {
+  .award-actions .btn { flex:1 1 100% }
+  .award-card { border-width:4px; padding:11% 8% 8% }
+  .award-photo { border-width:3px }
+}
+@media print {
+  body:has(dialog.certificate-dialog[open]) > :not(dialog),
+  dialog.certificate-dialog .award-actions { display:none !important }
+  dialog.certificate-dialog[open] {
+    position:static; width:min(100%,34rem); max-height:none; overflow:visible;
+    margin:0 auto; border:0; box-shadow:none; background:white; break-inside:avoid;
+    print-color-adjust:exact; -webkit-print-color-adjust:exact;
+  }
+  dialog.certificate-dialog::backdrop { background:transparent }
+  .award-card { transform:none }
+}

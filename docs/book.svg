@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 460 300" width="460" height="300" role="img" aria-labelledby="title">
+  <title id="title">제초 검정 5급</title>
+  <defs>
+    <g id="daisy" stroke="#47372b" stroke-width="4" stroke-linejoin="round">
+      <path fill="#fffef6" d="M-10-10C-12-28 9-30 10-12C25-22 34-2 17 4C34 14 14 30 6 15C0 34-20 24-11 9C-30 16-33-9-15-8Q-13-9-10-10Z"/>
+      <path fill="#fff2cc" stroke="none" d="M-13-1Q-7-6-4-13Q2-5 11-6L10 7L-5 12Z"/>
+      <path fill="#ffce50" d="M-9 1C-10-11 7-13 9-2C12 10-6 14-9 1Z"/>
+      <circle cx="-3.5" cy="-3" r="2.3" stroke="none" fill="#fffbce"/>
+    </g>
+    <path id="glint" d="M0-15C2-5 4-3 12 0Q2 3 0 15Q-2 3-12 0Q-2-3 0-15Z"/>
+  </defs>
+  <g fill="#afc88d">
+    <ellipse cx="226" cy="254" rx="179" ry="17" opacity=".36"/>
+    <ellipse cx="224" cy="251" rx="145" ry="12" opacity=".52"/>
+    <ellipse cx="329" cy="273" rx="27" ry="3.5" opacity=".5"/>
+    <ellipse cx="98" cy="270" rx="15" ry="2.7" opacity=".48"/>
+  </g>
+  <g fill="none" stroke="#47372b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#ffdb6c" stroke-width="3">
+      <use xlink:href="#glint" transform="translate(101 73) rotate(5)"/>
+      <use xlink:href="#glint" transform="translate(428 156) rotate(9) scale(.78)"/>
+      <use xlink:href="#glint" transform="translate(361 40) rotate(-7) scale(.62)"/>
+    </g>
+    <g stroke="none">
+      <circle fill="#e2af55" cx="61" cy="111" r="3.7"/>
+      <circle fill="#9cc380" cx="88" cy="125" r="3"/>
+      <circle fill="#f3af93" cx="336" cy="24" r="3"/>
+      <circle fill="#9cc380" cx="413" cy="175" r="3.6"/>
+    </g>
+    <path fill="#94c676" d="M91 232Q91 187 111 163Q118 178 114 201Q123 165 149 153L141 238Z"/>
+
+    <g transform="translate(221 144) rotate(10)">
+      <!-- Back cover, rounded spine and page edges -->
+      <path fill="#86b46b" stroke-width="5.6" d="M-91-94Q-90-106-77-105L75-105Q83-105 88-100L98-90Q103-86 103-75L103 108Q103 121 91 121L-66 121Q-89 120-92 97Z"/>
+      <path fill="#fff5cf" stroke-width="4.3" d="M79-101L93-90Q95-88 95-81L95 103Q95 112 87 112L-66 112Q-79 112-82 101L-74 86Z"/>
+      <path d="M89-66L89 50M89 62V92M-48 106H9M18 106H61" stroke="#d8ba88" stroke-width="2.4"/>
+      <path d="M80 97L89 106" stroke="#d8ba88" stroke-width="2.5"/>
+      <!-- Three paper tabs -->
+      <g stroke-width="4.4">
+        <path fill="#80cdd9" d="M-63-101L-65-121Q-65-127-58-127H-41Q-35-127-35-121L-34-99Z"/>
+        <path fill="#ffaba3" d="M-14-100L-14-124Q-14-130-8-130H9Q15-130 15-124L15-100Z"/>
+        <path fill="#ffce66" d="M34-100L36-121Q36-127 42-127H60Q66-127 65-120L63-99Z"/>
+        <path d="M-58-118V-120H-53M-7-121V-123H-2M43-118V-120H48" stroke="#fff" opacity=".8" stroke-width="3"/>
+      </g>
+      <path fill="#c6e898" stroke-width="5.6" d="M-93-93Q-93-105-81-105H73Q83-105 83-95V91Q83 101 73 101H-78Q-89 101-92 106Q-94 101-94 93Z"/>
+      <path fill="#a2cf77" stroke="none" d="M-91-92Q-91-102-81-102H-76V98Q-85 98-90 101Q-92 68-91-92Z"/>
+      <path d="M-76-96L-77 94" stroke="#7aaa64" stroke-width="3"/>
+      <path d="M-85-86V-93Q-85-96-82-96M-85-76V-58M-65-97H28M39-97H47" stroke="#ecf8c5" stroke-width="4"/>
+      <path d="M76 37V90Q76 94 72 94H33" stroke="#afd87f" stroke-width="5"/>
+      <path d="M-85 87Q-83 86-81 86" stroke="#85b566" stroke-width="3"/>
+
+      <!-- 제초 / 검정 / 5급, drawn as strokes to preserve the lettering on any device -->
+      <g stroke-width="8.5">
+        <path d="M-54-73L-33-73M-43-72Q-43-54-56-41M-45-57L-34-45M-31-59H-22M-22-75V-34M-8-78V-32"/>
+        <path d="M26-79H38M14-68H50M32-67Q28-55 12-50M32-64Q38-55 51-51M32-49V-34M9-33H55"/>
+        <path d="M-54-14H-34Q-36 0-54 5M-26-4H-12M-12-17V4M-47 16H-12V31H-47Z"/>
+        <path d="M11-14H33M22-13Q21-1 9 5M21-7Q25 0 34 4M37-6H51M51-17V5M15 23C15 11 49 10 49 22C49 35 15 36 15 23Z"/>
+      </g>
+      <g stroke-width="7">
+        <path d="M-33 49H-52L-53 65Q-49 61-42 62C-25 63-29 86-45 83Q-51 83-55 79"/>
+        <path d="M-11 46H15L14 53M-17 62H20M-11 71V86H15V71M-10 78H14" stroke-width="6.6"/>
+      </g>
+      <path fill="#75b46a" stroke-width="4.3" d="M31 78L28 57L39 63L46 51L52 63L64 55L62 78Z"/>
+      <path d="M35 72L34 67" stroke="#d1f2a4" stroke-width="2.8"/>
+    </g>
+
+    <!-- Pencil -->
+    <g transform="translate(375 127) rotate(27)">
+      <path fill="#ffd873" d="M-13-63H13V63Q6 80 0 93L-13 63Z"/>
+      <path fill="#f2a73e" stroke="none" d="M4-60H11V63L4 70Z"/>
+      <path fill="#fff4c1" stroke="none" d="M-11-56H-7V58L-11 63Z"/>
+      <path fill="#ffe3b4" d="M-13 63Q-9 57-5 63Q0 57 5 63Q9 57 13 63L2 92Q0 96-2 92Z"/>
+      <path fill="#47372b" d="M-4 83L4 83L0 94Z"/>
+      <path fill="#ffa9a3" d="M-13-66V-84Q-13-93-5-93H5Q13-93 13-85V-66Z"/>
+      <path d="M-6-81V-84Q-6-86-3-86" stroke="#fff2e4" stroke-width="3.5"/>
+      <rect fill="#b4d7d5" x="-14" y="-71" width="28" height="17" rx="3"/>
+      <path d="M-7-67V-58" stroke="white" stroke-width="3"/>
+      <path d="M2-63H13M5-52V56" stroke-width="2.4"/>
+    </g>
+
+    <!-- Meadow -->
+    <path fill="#94c774" d="M63 246Q60 232 39 215Q59 213 70 227Q66 211 76 195Q91 208 89 232Q99 211 115 207Q119 219 111 232Q130 220 149 226Q133 234 127 248"/>
+    <path d="M86 244Q86 211 75 184" stroke-width="5"/>
+    <path fill="#73b476" d="M85 231Q90 209 110 208Q107 231 85 231ZM83 221Q63 223 58 205Q77 204 83 221Z"/>
+    <path d="M98 244L102 236M62 232L67 240M119 239L124 236" stroke="#e0f5a2" stroke-width="3"/>
+    <use xlink:href="#daisy" transform="translate(72 177) rotate(-11) scale(1.08)"/>
+    <path fill="#9acf79" d="M302 249Q300 236 286 226Q306 222 317 236Q316 224 328 221Q336 226 333 237Q349 218 364 219Q351 229 351 239Q368 228 385 237Q376 239 368 249"/>
+    <path d="M361 243Q365 226 384 214" stroke-width="4"/>
+    <path fill="#77b975" d="M362 240Q344 234 350 215Q363 218 362 240ZM364 239Q376 221 397 230Q388 245 364 239Z"/>
+    <path d="M310 235L314 240M325 239L327 231M380 234L376 235" stroke="#e0f5a2" stroke-width="3"/>
+    <use xlink:href="#daisy" transform="translate(389 203) rotate(9) scale(.92)"/>
+  </g>
+</svg>

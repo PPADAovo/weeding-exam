@@ -1,0 +1,286 @@
+.reader {
+  max-width: 880px;
+  margin-inline: auto;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.reader .reading-toolbar {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 12px 10px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #4936220c, 0 6px 16px #49362208;
+}
+
+.reader .reading-toolbar a {
+  white-space: nowrap;
+  min-height: 42px;
+}
+
+.reader .reading-toolbar select {
+  min-width: 0;
+  width: 100%;
+  max-width: 340px;
+  min-height: 42px;
+  text-overflow: ellipsis;
+}
+
+.reader .lesson {
+  margin-top: 20px;
+  padding: clamp(18px, 4vw, 40px);
+}
+
+/* Leave the scrolled-to heading and keyboard focus below the toolbar. */
+.reader .lesson,
+.reader .lesson > section,
+.reader .units a,
+.reader .pager a,
+.reader .refs :is(summary, a) {
+  scroll-margin-top: calc(66px + 1.5rem);
+}
+
+.reader .lesson > header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.reader .lesson .art {
+  flex: none;
+  width: 58px;
+  height: 58px;
+}
+
+.reader .lesson header small {
+  display: block;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: .2rem;
+}
+
+.reader .lesson h2 {
+  font: 400 clamp(1.55rem, 4vw, 2rem)/1.25 var(--display);
+  text-wrap: balance;
+}
+
+.reader .units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+}
+
+.reader .units a {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: #f6f3e9;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: .9375rem;
+  text-decoration: none;
+  line-height: 1.45;
+}
+
+.reader .units a:is(:hover, :focus-visible) {
+  background: #e5f1da;
+  color: var(--green);
+}
+
+.reader .lesson > section {
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px dashed #d6ceba;
+}
+
+.reader .lesson h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.32rem;
+  line-height: 1.45;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.reader .lesson h3 span {
+  flex: none;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--green);
+  color: white;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+
+.reader .lesson dl {
+  margin: 20px 0 0;
+  display: grid;
+  gap: 18px;
+  line-height: 1.8;
+  font-size: 1.0625rem;
+  letter-spacing: -.012em;
+}
+
+.reader .lesson dl > div {
+  display: grid;
+  grid-template-columns: 22% minmax(0, 1fr);
+  gap: 24px;
+}
+
+.reader .lesson dt {
+  color: var(--green);
+  font-weight: 750;
+}
+
+.reader .lesson dd {
+  margin: 0;
+}
+
+.reader .lesson aside {
+  margin-top: 30px;
+  padding: 18px 22px;
+  background: #fff3d6;
+  border-left: 4px solid #edb464;
+  border-radius: 5px 14px 14px 5px;
+  line-height: 1.75;
+}
+
+.reader .lesson aside + aside {
+  margin-top: 14px;
+}
+
+.reader .lesson .example {
+  background: #eff5e6;
+  border-left-color: #86ad79;
+}
+
+.reader .lesson aside strong {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.reader .lesson aside p {
+  margin-top: 4px;
+}
+
+.reader .pager {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reader .pager span {
+  color: var(--muted);
+  font-size: .9375rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 680px) {
+  .reader .reading-toolbar {
+    gap: 9px;
+    padding: 8px 8px 8px 12px;
+    border-radius: 13px;
+  }
+  .reader .lesson {
+    margin-top: 14px;
+  }
+  .reader .lesson > header {
+    gap: 12px;
+  }
+  .reader .lesson .art {
+    width: 46px;
+    height: 46px;
+  }
+  .reader .units {
+    margin-top: 18px;
+    gap: 6px;
+  }
+  .reader .units a {
+    padding: 8px 10px;
+  }
+  .reader .lesson > section {
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+  .reader .lesson h3 {
+    font-size: 1.2rem;
+    gap: 9px;
+  }
+  .reader .lesson dl {
+    font-size: 1rem;
+    margin-top: 15px;
+    gap: 15px;
+  }
+  .reader .lesson dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .reader .lesson aside {
+    margin-top: 22px;
+    padding: 14px;
+  }
+  .reader .reading-toolbar .btn,
+  .reader .pager .btn {
+    padding-inline: 12px;
+    font-size: .9375rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .reader .reading-toolbar .icon {
+    display: none;
+  }
+  .reader .reading-toolbar .btn,
+  .reader .pager .btn {
+    padding-inline: 9px;
+    font-size: .875rem;
+  }
+  .reader .pager {
+    gap: 6px;
+  }
+  .reader .pager span {
+    font-size: .875rem;
+  }
+}
+
+@media print {
+  .reader .reading-toolbar,
+  .reader .pager,
+  .reader .units {
+    display: none;
+  }
+  .reader .lesson {
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .reader .lesson + .lesson {
+    break-before: page;
+  }
+  .reader .lesson dl > div,
+  .reader .lesson aside {
+    break-inside: avoid;
+  }
+  .reader .lesson h3 {
+    break-after: avoid;
+  }
+}
